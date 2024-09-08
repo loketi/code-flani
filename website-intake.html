@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fill in the details of your website project">
+    <title>CodeFlani: Website Intake Form</title>
+    <style>
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            width: 90vw;
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+            background-color: #1e1e1e;
+            border-radius: 8px;
+        }
+        h1, label {
+            text-align: center;
+            color: #ffffff;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        input, select, textarea {
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 100%;
+        }
+        button {
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Website Project Intake Form</h1>
+    <form action="#" method="POST">
+        <!-- Contact Information Section -->
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+
+        <label for="email">Your Email</label>
+        <input type="email" id="email" name="email" required placeholder="Enter your email address">
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number">
+
+        <!-- Project Details Section -->
+        <label for="business">Business Name</label>
+        <input type="text" id="business" name="business" required placeholder="Your business or organization name">
+
+        <label for="website">Do you currently have a website?</label>
+        <select id="website" name="website" required>
+            <option value="">Select an option</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select>
+
+        <label for="goals">What are your main goals for this website?</label>
+        <textarea id="goals" name="goals" required placeholder="Describe the purpose and goals of your website"></textarea>
+
+        <label for="features">What features would you like to include on your website?</label>
+        <textarea id="features" name="features" placeholder="E.g., contact forms, e-commerce, blog, etc."></textarea>
+
+        <label for="budget">Estimated Budget</label>
+        <select id="budget" name="budget" required>
+            <option value="">Select your budget range</option>
+            <option value="under-500">$0 - $500</option>
+            <option value="500-1000">$500 - $1000</option>
+            <option value="1000-5000">$1000 - $5000</option>
+            <option value="above-5000">Above $5000</option>
+        </select>
+
+        <label for="deadline">What is your ideal launch deadline?</label>
+        <input type="date" id="deadline" name="deadline" required>
+
+        <!-- Additional Information -->
+        <label for="additional">Any other details you'd like to add?</label>
+        <textarea id="additional" name="additional" placeholder="Additional comments or information"></textarea>
+
+        <!-- Submit Button -->
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+</body>
+</html>
