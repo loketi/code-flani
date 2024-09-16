@@ -73,10 +73,9 @@
 
     <div class="container">
         <h1>Web Design Quote Request</h1>
-        <form onsubmit="return validateForm()">
+        <form onsubmit="return validateForm()" data-netlify="true">
             <input type="hidden" name="website-quote-form" value="website-quote-form"/>
-            <data-netlify="true">
-            <action="quote-confirmation.html">
+            <action="/quote-confirmation.html">
             <label for="name">Name*</label>
             <input type="text" id="name" name="name" placeholder="Your name" required>
 
