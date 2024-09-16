@@ -3,6 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Favicons -->
+  	<link href="img/favicon.png" rel="icon">
+  	<link href="img/favicon.png" rel="apple-touch-icon">
+    
     <title>Website Design Quote and Order Form</title>
     <style>
         body {
@@ -68,9 +73,8 @@
 
     <div class="container">
         <h1>Web Design Quote Request</h1>
-        <form onsubmit="return validateForm()" data-netlify="true">
+        <form onsubmit="return validateForm()" data-netlify="true" action="index.html">
             <input type="hidden" name="website-quote-form" value="website-quote-form" />
-            <action="/index.html">
             <label for="name">Name*</label>
             <input type="text" id="name" name="name" placeholder="Your name" required>
 
