@@ -15,18 +15,26 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
         }
         .container {
-            width: 90vw;
-            max-width: 1200px;
-            margin: auto;
+            width: 90%;
+            max-width: 600px;
+            margin: 20px auto;
             padding: 20px;
             background-color: #1e1e1e;
             border-radius: 8px;
+            box-sizing: border-box;
         }
-        h1, label {
+        h1 {
             text-align: center;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+        label {
+            text-align: left;
+            display: block;
+            margin: 10px 0 5px;
             color: #ffffff;
         }
         form {
@@ -35,14 +43,15 @@
         }
         input, select, textarea {
             padding: 10px;
-            margin: 10px 0;
+            margin: 5px 0 15px;
             border: 1px solid #ccc;
             border-radius: 4px;
             width: 100%;
+            box-sizing: border-box;
         }
         button {
             padding: 12px;
-            background-color: #4CAF50;
+            background-color: #2596be;
             color: white;
             border: none;
             border-radius: 4px;
@@ -51,6 +60,19 @@
         }
         button:hover {
             background-color: #45a049;
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+                padding: 15px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            button {
+                font-size: 14px;
+            }
         }
     </style>
 </head>
@@ -89,10 +111,10 @@
         <label for="budget">Estimated Budget</label>
         <select id="budget" name="budget" required>
             <option value="">Select your budget range</option>
-            <option value="under-500">$0 - $500</option>
-            <option value="500-1000">$500 - $1000</option>
-            <option value="1000-5000">$1000 - $5000</option>
-            <option value="above-5000">Above $5000</option>
+            <option value="under-10000">KSh.0 - KSh.10,000</option>
+            <option value="10000-20000">KSh.10,000 - KSh.20,000</option>
+            <option value="20000-60000">KSh.20,000 - KSh.60,000</option>
+            <option value="above-60000">Above KSh.60,000</option>
         </select>
 
         <label for="deadline">What is your ideal launch deadline?</label>

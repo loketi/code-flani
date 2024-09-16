@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Design Quote and Order Form</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            margin: 20px auto;
+            padding: 20px;
+            max-width: 600px;
+            background-color: #333;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+        h1 {
+            text-align: center;
+            color: #fff;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+        input, select, textarea {
+            width: 97%;
+            padding: 10px;
+            border: 1px solid #555;
+            border-radius: 5px;
+            background-color: #222;
+            color: #fff;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #2596be;
+            color: #fff;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #00c853;
+        }
+    </style>
+    <script>
+        function validateForm() {
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const projectType = document.getElementById("projectType").value;
+
+            if (name === "" || email === "" || projectType === "") {
+                alert("Please fill out all required fields.");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Web Design Quote Request</h1>
+        <form onsubmit="return validateForm()" data-netlify="true">
+            <input type="hidden" name="website-quote-form" value="website-quote-form" />
+            <action="index.html">
+            <label for="name">Name*</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+
+            <label for="email">Email*</label>
+            <input type="email" id="email" name="email" placeholder="Your email" required>
+
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="Your phone number">
+
+            <label for="projectType">Project Type*</label>
+            <select id="projectType" name="projectType" required>
+                <option value="">Select a project type</option>
+                <option value="Static Website">Static Website</option>
+                <option value="Dynamic Website">Dynamic Website</option>
+                <option value="E-Commerce">E-Commerce</option>
+                <option value="Portfolio">Portfolio</option>
+            </select>
+
+            <label for="budget">Estimated Budget (KES)</label>
+            <input type="number" id="budget" name="budget" placeholder="Estimated budget">
+
+            <label for="details">Project Details</label>
+            <textarea id="details" name="details" rows="4" placeholder="Describe your project briefly"></textarea>
+
+            <button type="submit">Request Quote</button>
+        </form>
+    </div>
+
+</body>
+</html>
