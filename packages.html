@@ -1,216 +1,290 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Affordable Web Design Packages | Brochure & Landing Pages</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Inter', sans-serif;
-      background-color: #1f1f1f;
-      color: #fff;
-    }
-
-    header {
-      padding: 2rem;
-      text-align: center;
-      background: linear-gradient(to right, #667eea, #764ba2);
-    }
-
-    header h1 {
-      font-size: 2.2rem;
-      margin-bottom: 0.5rem;
-      color: white;
-    }
-
-    header p {
-      font-size: 1.1rem;
-      color: #e0e0e0;
-    }
-
-    section {
-      padding: 4rem 2rem;
-    }
-
-    h2 {
-      font-size: 2rem;
-      text-align: center;
-      margin-bottom: 0.5rem;
-      background: linear-gradient(to right, #667eea, #764ba2);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .section-intro {
-      color: #ccc;
-      text-align: center;
-      font-size: 1rem;
-      margin-bottom: 3rem;
-    }
-
-    .pricing-cards {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2rem;
-      justify-content: center;
-    }
-
-    .card {
-      background: #2b2b2b;
-      padding: 2rem;
-      border-radius: 1.5rem;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-      flex: 1 1 300px;
-      max-width: 480px;
-    }
-
-    .card h3 {
-      font-size: 1.4rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .card p {
-      color: #bbb;
-      margin-bottom: 1rem;
-    }
-
-    .card h4 {
-      font-size: 2rem;
-      color: #8baaff;
-      margin-bottom: 1.5rem;
-    }
-
-    .card ul {
-      list-style: none;
-      padding-left: 0;
-      color: #ddd;
-      margin-bottom: 1.5rem;
-      line-height: 1.8;
-      text-align: left;
-    }
-
-    .cta-button {
-      display: block;
-      width: 100%;
-      max-width: 280px;
-      margin: 0.75rem auto 0.5rem auto;
-      padding: 0.8rem 1.5rem;
-      background-color: #25D366;
-      color: white;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: bold;
-      text-align: center;
-    }
-
-    .addons {
-      text-align: center;
-      margin-top: 4rem;
-    }
-
-    .addons h4 {
-      font-size: 1.3rem;
-      margin-bottom: 1rem;
-    }
-
-    .addons ul {
-      max-width: 600px;
-      margin: auto;
-      list-style: none;
-      padding-left: 0;
-      color: #ccc;
-      font-size: 0.95rem;
-      line-height: 1.8;
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem;
-      font-size: 0.9rem;
-      color: #aaa;
-      border-top: 1px solid #333;
-      margin-top: 4rem;
-    }
-
-    @media (max-width: 600px) {
-      .card {
-        text-align: center;
-      }
-
-      .card ul {
-        text-align: left;
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website Design Packages &amp; Prices in Kenya | Code Flani</title>
+  <meta name="description" content="Simple one-time website packages from KES 8,000: custom design, mobile-first build, free hosting and SSL for a year. Compare Basic, Standard and Premium.">
+  <link rel="canonical" href="https://codeflani.pro/packages.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Code Flani">
+  <meta property="og:title" content="Website packages &amp; prices — Code Flani">
+  <meta property="og:description" content="One-time website packages from KES 8,000 with free hosting and SSL for the first year.">
+  <meta property="og:url" content="https://codeflani.pro/packages.html">
+  <meta property="og:image" content="https://codeflani.pro/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://codeflani.pro/og-image.jpg">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Hero -->
-  <header>
-    <h1>Affordable Web Design Packages</h1>
-    <p>Professional websites for small businesses and marketers in Kenya</p>
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Code Flani home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M26 22 15 32l11 10M38 22l11 10-11 10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brand-name">Code<span>Flani</span></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="work.html">Work</a></li>
+          <li><a href="packages.html" aria-current="page">Packages</a></li>
+          <li><a href="process.html">Process</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn--ghost btn--sm" href="https://wa.me/254713243039?text=Hi%20Code%20Flani%2C%20I%27d%20like%20to%20discuss%20a%20website." target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn--primary btn--sm" href="contact.html">Get a quote</a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
   </header>
 
-  <!-- Pricing Section -->
-  <section>
-    <h2>Our Packages</h2>
-    <p class="section-intro">Get a clean, mobile-friendly website delivered fast — with domain, hosting, and support</p>
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Mobile">
+      <a href="work.html">Work</a>
+      <a href="packages.html" aria-current="page">Packages</a>
+      <a href="process.html">Process</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="btn-row">
+      <a class="btn btn--whatsapp btn--block" href="https://wa.me/254713243039?text=Hi%20Code%20Flani%2C%20I%27d%20like%20to%20discuss%20a%20website." target="_blank" rel="noopener">Chat on WhatsApp</a>
+      <a class="btn btn--primary btn--block" href="contact.html">Get a quote</a>
+    </div>
+  </div>
 
-    <div class="pricing-cards">
-      <!-- Brochure Website -->
-      <div class="card">
-        <h3>Brochure Website</h3>
-        <p>Simple online presence for your business — quick and affordable.</p>
-        <h4>KES 8,000 – 12,000</h4>
-        <ul>
-          <li>✅ Up to 3 pages about your business</li>
-          <li>✅ Looks great on phone, tablet, and computer</li>
-          <li>✅ Connects to your WhatsApp or phone call</li>
-          <li>✅ Comes with a free .co.ke domain name (1 year)</li>
-          <li>✅ Hosting included for 1 year – no extra cost</li>
-          <li>✅ Secure website (shows padlock 🔒)</li>
-          <li>❌ <s>Online form for customer messages</s></li>
-          <li>❌ <s>Edit-it-yourself system</s></li>
-          <li>🚀 Ready in just 1–2 days</li>
-        </ul>
-        <a class="cta-button" href="https://wa.me/254713243039?text=Hi%20I'm%20interested%20in%20the%20Brochure%20Website%20package%20and%20would%20like%20to%20request%20this%20package" target="_blank">📦 Request This Package</a>
+  <main id="main">
+    <section class="page-hero page-hero--center">
+      <div class="container">
+        <p class="eyebrow">Packages &amp; pricing</p>
+        <h1>One clear price. No surprises.</h1>
+        <p class="lead">Every package is a one-time fee, includes a custom design and a mobile-first build, and comes with free hosting and SSL for your first year.</p>
       </div>
+    </section>
 
-      <!-- Landing Page -->
-      <div class="card">
-        <h3>Marketing / Landing Page</h3>
-        <p>Ideal for promotions, campaigns, and capturing customer leads.</p>
-        <h4>KES 18,000 – 20,000</h4>
+    <section class="section section--tight">
+      <div class="container">
+        <div class="pricing-grid">
+          <article class="pricing-card" data-reveal>
+            <h3>Basic</h3>
+            <p class="pricing-card__desc">A sharp one-page presence for a new or small business.</p>
+            <p class="price">KES 8,000 <span>one-time</span></p>
+            <ul class="feature-list">
+              <li>Custom one-page design</li>
+              <li>Responsive on phone, tablet &amp; desktop</li>
+              <li>Free hosting for 1 year</li>
+              <li>Free SSL certificate</li>
+              <li>Basic SEO setup</li>
+              <li>WhatsApp &amp; call buttons</li>
+              <li class="is-off">Contact form integration</li>
+              <li class="is-off">Custom domain</li>
+            </ul>
+            <a class="btn btn--ghost btn--block" href="contact.html?package=basic">Request Basic</a>
+          </article>
+
+          <article class="pricing-card pricing-card--featured" data-reveal>
+            <span class="badge">Most popular</span>
+            <h3>Standard</h3>
+            <p class="pricing-card__desc">Up to three pages with a contact form — ideal for service businesses.</p>
+            <p class="price">KES 20,000 <span>one-time</span></p>
+            <ul class="feature-list">
+              <li>Up to 3 custom pages</li>
+              <li>Contact form integration</li>
+              <li>Responsive on phone, tablet &amp; desktop</li>
+              <li>Free hosting for 1 year</li>
+              <li>Free SSL certificate</li>
+              <li>Basic SEO optimization</li>
+              <li>WhatsApp &amp; call buttons</li>
+              <li class="is-off">Custom domain</li>
+            </ul>
+            <a class="btn btn--primary btn--block" href="contact.html?package=standard">Start with Standard</a>
+          </article>
+
+          <article class="pricing-card" data-reveal>
+            <h3>Premium</h3>
+            <p class="pricing-card__desc">A complete site with e-commerce, a domain, and advanced SEO.</p>
+            <p class="price">KES 60,000 <span>one-time</span></p>
+            <ul class="feature-list">
+              <li>Up to 5 custom pages</li>
+              <li>E-commerce integration</li>
+              <li>1 custom domain included</li>
+              <li>Advanced SEO optimization</li>
+              <li>Contact form integration</li>
+              <li>Free hosting &amp; SSL for 1 year</li>
+              <li>Responsive on every device</li>
+              <li>Priority support after launch</li>
+            </ul>
+            <a class="btn btn--ghost btn--block" href="contact.html?package=premium">Request Premium</a>
+          </article>
+        </div>
+
+        <p class="center small muted mt-24">Prices are in Kenyan shillings and exclude the cost of a custom domain on Basic and Standard (from KES 1,200/year). VAT is not applicable.</p>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <p class="eyebrow">Included in every build</p>
+            <h2>No hidden extras</h2>
+            <p class="lead">Whichever package you choose, the fundamentals are always part of the job.</p>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <article class="card" data-reveal>
+            <div class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+            </div>
+            <h3>Responsive design</h3>
+            <p>Tested at 360px, 768px, and desktop widths before launch.</p>
+          </article>
+          <article class="card" data-reveal>
+            <div class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.4 3.4 8.4 8 9 4.6-.6 8-4.6 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>SSL &amp; HTTPS</h3>
+            <p>A padlock in the browser and a secure connection for every visitor.</p>
+          </article>
+          <article class="card" data-reveal>
+            <div class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+            </div>
+            <h3>Fast hosting</h3>
+            <p>Deployed to a global CDN with caching configured out of the box.</p>
+          </article>
+          <article class="card" data-reveal>
+            <div class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M6 15l4-4 3 3 5-6"/><path d="M15 8h3v3"/></svg>
+            </div>
+            <h3>Analytics-ready</h3>
+            <p>Clean markup that works with Google Analytics and Search Console.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <p class="eyebrow">Optional extras</p>
+            <h2>Add-ons, if you need them</h2>
+          </div>
+        </div>
+
+        <div class="addons">
+          <div class="addon"><span>Google Analytics setup</span><strong>KES 1,500</strong></div>
+          <div class="addon"><span>Social media integration</span><strong>KES 2,000</strong></div>
+          <div class="addon"><span>Additional page</span><strong>KES 4,000</strong></div>
+          <div class="addon"><span>Domain registration (.co.ke)</span><strong>from KES 1,200/yr</strong></div>
+        </div>
+
+        <div class="note mt-32">
+          <p><strong>How payment works:</strong> we use Lipa Na Escrow so both sides are protected. A deposit starts the build, and the balance is released when you approve the finished site.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <div class="section-head__text">
+            <p class="eyebrow">Package questions</p>
+            <h2>Choosing the right tier</h2>
+          </div>
+        </div>
+
+        <div class="faq" data-reveal>
+          <details class="faq-item">
+            <summary>What if I need more than five pages?</summary>
+            <div class="faq-a"><p>We can quote a custom package. Additional pages start at KES 4,000 each on top of the Premium package, or we can build a custom scope if the project is larger.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Do I need to pay for hosting after the first year?</summary>
+            <div class="faq-a"><p>Yes. After the included first year, hosting renews yearly. We’ll remind you before renewal and keep the price transparent — no automatic surprise charges.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I upgrade later?</summary>
+            <div class="faq-a"><p>Absolutely. Many clients start with Basic and add pages, a form, or e-commerce once the business grows. We’ll credit the work already done where possible.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What do you need from me to start?</summary>
+            <div class="faq-a"><p>Your business name, a short description of what you do, your logo and photos if you have them, and the pages you want. If you don’t have copy or images yet, we can work with placeholders and help you shape the content.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band" data-reveal>
+          <p class="eyebrow">Next step</p>
+          <h2>Not sure which package fits?</h2>
+          <p>Tell us what your business does and we’ll recommend the smallest package that gets the job done.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary btn--lg" href="contact.html">Get a recommendation</a>
+            <a class="btn btn--whatsapp btn--lg" href="https://wa.me/254713243039?text=Hi%20Code%20Flani%2C%20which%20package%20would%20you%20recommend%20for%20my%20business%3F" target="_blank" rel="noopener">Ask on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Code Flani home">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M26 22 15 32l11 10M38 22l11 10-11 10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="brand-name">Code<span>Flani</span></span>
+        </a>
+        <p>Fast, secure static websites for small businesses in Kenya. Designed and built in Nairobi.</p>
+        <p class="status mt-16">Available for new projects</p>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
         <ul>
-          <li>✅ Up to 5 pages to showcase your offer</li>
-          <li>✅ Works perfectly on phone, tablet, or computer</li>
-          <li>✅ Lets customers call or message you on WhatsApp</li>
-          <li>✅ Free .co.ke domain name (1 year included)</li>
-          <li>✅ 1 year hosting – we handle it all</li>
-          <li>✅ Secure website with padlock icon</li>
-          <li>✅ Visitors can contact you via online form</li>
-          <li>❌ <s>Edit-it-yourself system</s></li>
-          <li>🚀 Delivered within 1–2 days</li>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="packages.html">Packages</a></li>
+          <li><a href="process.html">Process</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="case-studies.html">Case studies</a></li>
         </ul>
-        <a class="cta-button" href="https://wa.me/254713243039?text=Hi%20I'm%20interested%20in%20the%20Landing%20Page%20package%20and%20would%20like%20to%20request%20this%20package" target="_blank">📦 Request This Package</a>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="tel:+254713243039">+254 713 243 039</a></li>
+          <li><a href="mailto:codeflani@getfitech.co.ke">codeflani@getfitech.co.ke</a></li>
+          <li><address>Nairobi, Kenya</address></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Start a project</h3>
+        <p class="small muted">Have a business and a rough idea? We’ll fill in the rest.</p>
+        <a class="btn btn--primary btn--sm" href="contact.html">Get a quote</a>
       </div>
     </div>
-
-    <!-- Add-ons -->
-    <div class="addons">
-      <h4>🛠️ Optional Add-ons</h4>
-      <ul>
-        <li>• Google Analytics Setup – <strong>KES 1,500</strong></li>
-        <li>• Social Media Integration – <strong>KES 2,000</strong></li>
-      </ul>
+    <div class="container footer-bottom">
+      <p>© 2026 Code Flani. All rights reserved.</p>
+      <nav aria-label="Legal"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
     </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    Built by <a href="https://codeflani.pro" target="_blank" style="color: #8baaff; text-decoration: none;">CodeFlani.pro</a>
   </footer>
+
+  <a class="wa-float" href="https://wa.me/254713243039?text=Hi%20Code%20Flani%2C%20I%27d%20like%20to%20discuss%20a%20website." target="_blank" rel="noopener" aria-label="Chat with Code Flani on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+  </a>
+
+  <script src="js/main.js" defer></script>
 </body>
 </html>

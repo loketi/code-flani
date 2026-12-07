@@ -1,0 +1,86 @@
+# Code Flani — Netlify configuration
+
+[build]
+  publish = "."
+
+# ---------------------------------------------------------------------------
+# Redirects for old URLs so external links and bookmarks keep working
+# ---------------------------------------------------------------------------
+[[redirects]]
+  from = "/FAQ.html"
+  to = "/faq.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/portfolio.html"
+  to = "/work.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/landing-page.html"
+  to = "/process.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/website-intake.html"
+  to = "/contact.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/website-survey.html"
+  to = "/contact.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/website-quote-form.html"
+  to = "/contact.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/website_request_form.html"
+  to = "/contact.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/quote-confirm.html"
+  to = "/thanks.html"
+  status = 301
+  force = true
+
+# ---------------------------------------------------------------------------
+# Security and caching headers
+# ---------------------------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
