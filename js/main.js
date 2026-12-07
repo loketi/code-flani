@@ -54,6 +54,30 @@
     });
   }
 
+  /* Scroll to top -------------------------------------------------------- */
+  var toTop = document.createElement("button");
+  toTop.type = "button";
+  toTop.className = "to-top";
+  toTop.setAttribute("aria-label", "Scroll back to top");
+  toTop.innerHTML =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>';
+  document.body.appendChild(toTop);
+
+  function onToTopScroll() {
+    toTop.classList.toggle("is-visible", window.scrollY > 480);
+  }
+
+  toTop.addEventListener("click", function () {
+    var reduceMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  });
+
+  onToTopScroll();
+  window.addEventListener("scroll", onToTopScroll, { passive: true });
+
   /* Scroll reveal -------------------------------------------------------- */
   var revealItems = document.querySelectorAll("[data-reveal]");
 

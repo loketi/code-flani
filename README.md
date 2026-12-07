@@ -21,7 +21,7 @@ thanks.html                Form success page
 terms.html, privacy.html   Legal
 404.html                   Custom not-found page
 css/styles.css             Design tokens + all components
-js/main.js                 Header state, mobile menu, reveals, work filters
+js/main.js                 Header state, mobile menu, scroll-to-top, reveals, work filters
 img/work/*.jpg             Optimised 1000px project screenshots
 favicon.svg, apple-touch-icon.png, og-image.jpg
 netlify.toml               Redirects (old URLs) + cache/security headers
