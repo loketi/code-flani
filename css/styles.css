@@ -59,7 +59,8 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-body.no-scroll {
+body.no-scroll,
+body.dialog-open {
   overflow: hidden;
 }
 
@@ -1197,6 +1198,124 @@ body.menu-open .menu-toggle span:nth-child(3) {
   color: var(--gold);
 }
 
+/* Quote dialog ----------------------------------------------------------- */
+.quote-dialog {
+  width: min(720px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.quote-dialog[open] {
+  animation: quote-dialog-in 0.22s var(--ease);
+}
+
+.quote-dialog::backdrop {
+  background: rgba(5, 5, 6, 0.72);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.quote-dialog__panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 34px);
+}
+
+.quote-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  flex: none;
+  padding: 22px clamp(20px, 4vw, 30px) 18px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent),
+    var(--surface);
+}
+
+.quote-dialog__head .eyebrow {
+  margin-bottom: 8px;
+}
+
+.quote-dialog__head h2 {
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
+}
+
+.quote-dialog__close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-top: 2px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--muted);
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.quote-dialog__close:hover,
+.quote-dialog__close:focus-visible {
+  color: var(--gold);
+  border-color: rgba(200, 166, 75, 0.5);
+  background: rgba(200, 166, 75, 0.08);
+}
+
+.quote-dialog__close svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.quote-dialog__body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(20px, 4vw, 30px);
+}
+
+.quote-dialog__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 180px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.quote-dialog__loading::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: quote-spin 0.7s linear infinite;
+}
+
+@keyframes quote-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+}
+
+@keyframes quote-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* Prose ------------------------------------------------------------------ */
 .prose {
   max-width: 72ch;
@@ -1558,6 +1677,15 @@ body.menu-open .menu-toggle span:nth-child(3) {
     grid-template-columns: 1fr;
   }
 
+  .quote-dialog {
+    width: calc(100vw - 20px);
+    max-height: calc(100dvh - 20px);
+  }
+
+  .quote-dialog__panel {
+    max-height: calc(100dvh - 22px);
+  }
+
   .footer-grid {
     grid-template-columns: 1fr;
     gap: 26px;
@@ -1610,6 +1738,7 @@ body.menu-open .menu-toggle span:nth-child(3) {
   .mobile-menu,
   .wa-float,
   .to-top,
+  .quote-dialog,
   .site-footer {
     display: none;
   }

@@ -78,6 +78,207 @@
   onToTopScroll();
   window.addEventListener("scroll", onToTopScroll, { passive: true });
 
+  /* Quote modal ----------------------------------------------------------- */
+  var inlineQuoteForm = document.querySelector('form[name="project"]');
+
+  if (
+    !inlineQuoteForm &&
+    "fetch" in window &&
+    typeof HTMLDialogElement !== "undefined" &&
+    HTMLDialogElement.prototype.showModal
+  ) {
+    var scriptEl = document.currentScript;
+    var contactUrl =
+      scriptEl && scriptEl.src
+        ? new URL("../contact.html", scriptEl.src).href
+        : new URL("contact.html", window.location.href).href;
+
+    var quoteDialog = document.createElement("dialog");
+    quoteDialog.className = "quote-dialog";
+    quoteDialog.id = "quote-dialog";
+    quoteDialog.setAttribute("aria-labelledby", "quote-dialog-title");
+    quoteDialog.innerHTML =
+      '<div class="quote-dialog__panel">' +
+        '<div class="quote-dialog__head">' +
+          '<div>' +
+            '<p class="eyebrow">Start a project</p>' +
+            '<h2 id="quote-dialog-title">Tell us what you’re building</h2>' +
+          "</div>" +
+          '<button class="quote-dialog__close" type="button" data-quote-close aria-label="Close quote form">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>' +
+          "</button>" +
+        "</div>" +
+        '<div class="quote-dialog__body" data-quote-body>' +
+          '<p class="quote-dialog__loading">Loading form…</p>' +
+        "</div>" +
+      "</div>";
+    document.body.appendChild(quoteDialog);
+
+    var quoteBody = quoteDialog.querySelector("[data-quote-body]");
+    var quoteFormNode = null;
+    var quoteFormRequest = null;
+
+    function getQuoteForm() {
+      if (quoteFormNode) return Promise.resolve(quoteFormNode);
+
+      if (!quoteFormRequest) {
+        quoteFormRequest = fetch(contactUrl, { credentials: "same-origin" })
+          .then(function (response) {
+            if (!response.ok) throw new Error("Unable to load quote form");
+            return response.text();
+          })
+          .then(function (html) {
+            var doc = new DOMParser().parseFromString(html, "text/html");
+            var form = doc.querySelector('form[name="project"]');
+            if (!form) throw new Error("Quote form not found");
+            quoteFormNode = form;
+            return form;
+          })
+          .catch(function (error) {
+            quoteFormRequest = null;
+            throw error;
+          });
+      }
+
+      return quoteFormRequest;
+    }
+
+    function setPackage(form, packageValue) {
+      if (!packageValue) return;
+
+      var select = form.querySelector('select[name="package"]');
+      if (!select) return;
+
+      var hasOption = Array.prototype.some.call(select.options, function (option) {
+        return option.value === packageValue;
+      });
+
+      if (hasOption) select.value = packageValue;
+    }
+
+    function renderQuoteForm(packageValue) {
+      var form = quoteBody.querySelector("form");
+
+      if (!form) {
+        form = document.importNode(quoteFormNode, true);
+        quoteBody.textContent = "";
+        quoteBody.appendChild(form);
+      }
+
+      setPackage(form, packageValue);
+
+      var nameField = form.querySelector('input[name="name"]');
+      if (nameField) nameField.focus({ preventScroll: true });
+    }
+
+    function openQuoteDialog(packageValue) {
+      if (quoteDialog.open) return;
+
+      document.body.classList.add("dialog-open");
+      quoteDialog.showModal();
+
+      if (!quoteBody.querySelector("form")) {
+        quoteBody.innerHTML =
+          '<p class="quote-dialog__loading">Loading form…</p>';
+      }
+
+      getQuoteForm()
+        .then(function () {
+          if (quoteDialog.open) renderQuoteForm(packageValue);
+        })
+        .catch(function () {
+          if (!quoteDialog.open) return;
+
+          document.body.classList.remove("dialog-open");
+          quoteDialog.close();
+          window.location.href = packageValue
+            ? contactUrl + "?package=" + encodeURIComponent(packageValue)
+            : contactUrl;
+        });
+    }
+
+    function toContactUrl(link) {
+      var url;
+
+      try {
+        url = new URL(link.href, window.location.href);
+      } catch (error) {
+        return null;
+      }
+
+      if (url.origin !== window.location.origin) return null;
+      if (!/(^|\/)contact(\.html)?$/.test(url.pathname)) return null;
+
+      return url;
+    }
+
+    document.addEventListener("click", function (event) {
+      if (event.defaultPrevented) return;
+      if (
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      var link = event.target.closest
+        ? event.target.closest("a.btn[href]")
+        : null;
+
+      if (!link || link.target === "_blank") return;
+
+      var url = toContactUrl(link);
+      if (!url) return;
+
+      event.preventDefault();
+      openQuoteDialog(url.searchParams.get("package"));
+    });
+
+    quoteDialog.addEventListener("click", function (event) {
+      if (event.target !== quoteDialog) return;
+
+      var rect = quoteDialog.getBoundingClientRect();
+      var clickedOutside =
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom;
+
+      if (clickedOutside) quoteDialog.close();
+    });
+
+    quoteDialog
+      .querySelector("[data-quote-close]")
+      .addEventListener("click", function () {
+        quoteDialog.close();
+      });
+
+    quoteDialog.addEventListener("close", function () {
+      document.body.classList.remove("dialog-open");
+    });
+
+    document.querySelectorAll("a.btn[href]").forEach(function (link) {
+      if (!toContactUrl(link)) return;
+      link.setAttribute("aria-haspopup", "dialog");
+      link.setAttribute("aria-controls", "quote-dialog");
+    });
+
+    function preloadQuoteForm() {
+      getQuoteForm().catch(function () {});
+    }
+
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(preloadQuoteForm, { timeout: 2500 });
+    } else {
+      window.addEventListener("load", function () {
+        window.setTimeout(preloadQuoteForm, 800);
+      });
+    }
+  }
+
   /* Scroll reveal -------------------------------------------------------- */
   var revealItems = document.querySelectorAll("[data-reveal]");
 

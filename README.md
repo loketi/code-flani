@@ -21,7 +21,7 @@ thanks.html                Form success page
 terms.html, privacy.html   Legal
 404.html                   Custom not-found page
 css/styles.css             Design tokens + all components
-js/main.js                 Header state, mobile menu, scroll-to-top, reveals, work filters
+js/main.js                 Header state, mobile menu, quote modal, scroll-to-top, reveals, work filters
 img/work/*.jpg             Optimised 1000px project screenshots
 favicon.svg, apple-touch-icon.png, og-image.jpg
 netlify.toml               Redirects (old URLs) + cache/security headers
@@ -42,6 +42,11 @@ robots.txt, sitemap.xml
 `contact.html` posts to Netlify Forms with the form name `project`, a hidden
 `form-name` input, a honeypot (`bot-field`), and a redirect to `thanks.html`.
 Submissions appear under **Forms → project** in the Netlify dashboard.
+
+"Get a quote" buttons on other pages open the same form in a modal. The modal
+fetches the form markup from `contact.html`, so the static form remains the
+single source of truth for Netlify form detection. If JavaScript is unavailable,
+those buttons simply link to `contact.html` as before.
 
 ## Deploy checklist
 
